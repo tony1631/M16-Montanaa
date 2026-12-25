@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080808"><meta name="description" content="M16 Montana - Gestion de pièces automobiles">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
+<title>M16 – MONTANA PIÈCES AUTOMOBILES</title>
+</head>
+<body>
+<div id="lock" class="lock-screen">
+  <div class="lock-card"><div class="brand-mark">M16</div><h1>MONTANA</h1><p>PIÈCES AUTOMOBILES</p>
+    <div id="pinPrompt">أنشئ رمز PIN من 6 أرقام</div>
+    <div class="pin-dots" id="pinDots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="keypad" id="keypad">
+      <button data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button>
+      <button data-n="4">4</button><button data-n="5">5</button><button data-n="6">6</button>
+      <button data-n="7">7</button><button data-n="8">8</button><button data-n="9">9</button>
+      <button data-n="clear">⌫</button><button data-n="0">0</button><button data-n="ok">✓</button>
+    </div><small id="pinError"></small>
+  </div>
+</div>
+<div id="app" class="hidden">
+<header class="topbar"><div class="brand"><div class="brand-mark small">M16</div><div><b>MONTANA</b><small>PIÈCES AUTOMOBILES</small></div></div>
+<div class="top-actions"><span id="today"></span><button id="lockBtn" title="قفل">🔒</button><button id="langBtn">FR</button></div></header>
+<main>
+<section id="dashboard" class="page active">
+  <div class="hero"><div><span class="eyebrow">GESTION AUTOMOBILE</span><h1>M16 <em>MONTANA</em></h1><p>Qualité • Performance • Confiance</p></div><div class="hero-gear">⚙</div></div>
+  <div class="stats" id="stats"></div>
+  <div class="section-head"><h2 data-ar="إدارة المحل" data-fr="Gestion du magasin">إدارة المحل</h2><span class="muted">M16 CONTROL CENTER</span></div>
+  <div class="module-grid" id="modules"></div>
+</section>
+<section id="stock" class="page"><div class="page-head"><h2 data-ar="المخزون" data-fr="Stock des pièces">المخزون</h2><button class="gold-btn" data-action="add" data-kind="parts">＋ إضافة قطعة</button></div><div class="toolbar"><input id="search-parts" placeholder="بحث بالاسم أو المرجع أو الماركة"><select id="filter-parts"><option value="">كل الأصناف</option></select></div><div id="partsList" class="data-list"></div></section>
+<section id="engines" class="page"><div class="page-head"><h2 data-ar="المحركات" data-fr="Gestion des moteurs">المحركات</h2><button class="gold-btn" data-action="add" data-kind="engines">＋ إضافة محرك</button></div><input id="search-engines" placeholder="بحث عن محرك"><div id="enginesList" class="data-list"></div></section>
+<section id="sales" class="page"><div class="page-head"><h2 data-ar="المبيعات" data-fr="Ventes">المبيعات</h2><button class="gold-btn" data-action="sale">＋ بيع جديد</button></div><div id="salesList" class="data-list"></div></section>
+<section id="purchases" class="page"><div class="page-head"><h2 data-ar="المشتريات" data-fr="Achats">المشتريات</h2><button class="gold-btn" data-action="purchase">＋ شراء جديد</button></div><div id="purchasesList" class="data-list"></div></section>
+<section id="expenses" class="page"><div class="page-head"><h2 data-ar="المصاريف" data-fr="Dépenses">المصاريف</h2><button class="gold-btn" data-action="expense">＋ مصروف جديد</button></div><div id="expensesList" class="data-list"></div></section>
+<section id="charges" class="page"><div class="page-head"><h2 data-ar="المصاريف الشهرية" data-fr="Charges mensuelles">المصاريف الشهرية</h2><button class="gold-btn" data-action="charge">＋ إضافة التزام</button></div><div id="chargesList" class="data-list"></div></section>
+<section id="reports" class="page"><div class="page-head"><h2 data-ar="التقارير والأرباح" data-fr="Rapports">التقارير والأرباح</h2><button class="outline-btn" id="csvBtn">تصدير CSV</button></div><div id="reportContent"></div></section>
+<section id="history" class="page"><div class="page-head"><h2 data-ar="سجل العمليات" data-fr="Historique">سجل العمليات</h2></div><div id="historyList" class="data-list"></div></section>
+<section id="settings" class="page"><div class="page-head"><h2 data-ar="الإعدادات" data-fr="Paramètres">الإعدادات</h2></div>
+<div class="settings-grid"><button class="setting" id="changePin">🔐 تغيير PIN</button><button class="setting" id="backupBtn">⬇️ نسخة احتياطية</button><label class="setting upload">⬆️ استرجاع نسخة<input id="restoreFile" type="file" accept="application/json"></label><button class="setting" id="langSetting">🌐 العربية / Français</button><button class="setting" id="installBtn">📲 تثبيت التطبيق</button><button class="setting danger" id="wipeBtn">مسح جميع البيانات</button></div>
+<p class="muted note">البيانات تحفظ محلياً على هذا الجهاز باستعمال IndexedDB. النسخ الاحتياطي ضروري عند تغيير الهاتف أو المتصفح.</p><p class="muted">M16 PWA • Version 1.0.0</p>
+</section>
+</main>
+<nav class="bottom-nav">
+<button data-page="dashboard" class="selected"><span>⌂</span><small data-ar="الرئيسية" data-fr="Accueil">الرئيسية</small></button>
+<button data-page="stock"><span>▦</span><small data-ar="المخزون" data-fr="Stock">المخزون</small></button>
+<button data-page="sales"><span>🛒</span><small data-ar="المبيعات" data-fr="Ventes">المبيعات</small></button>
+<button data-page="reports"><span>▥</span><small data-ar="التقارير" data-fr="Rapports">التقارير</small></button>
+<button data-page="settings"><span>⚙</span><small data-ar="الإعدادات" data-fr="Paramètres">الإعدادات</small></button>
+</nav>
+</div>
+<div id="modal" class="modal hidden"><div class="modal-card"><div class="modal-head"><h3 id="modalTitle"></h3><button id="closeModal">✕</button></div><form id="modalForm"><div id="modalFields" class="form-grid"></div><div class="modal-actions"><button type="button" class="outline-btn" id="cancelModal">إلغاء</button><button class="gold-btn" type="submit">حفظ</button></div></form></div></div>
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body></html>
